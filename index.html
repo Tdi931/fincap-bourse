@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fincap Bourse</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#3a1aa8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bourse">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<header><div class="band wrap hd">
+  <h1 class="brand"><svg class="logo" aria-hidden="true" viewBox="0 0 76 76"><rect width="76" height="76" rx="18" fill="#00c2a8"/><path d="M0 46 L76 18 V58 a18 18 0 0 1-18 18 H18 a18 18 0 0 1-18-18Z" fill="#3a1aa8"/><path d="M16 54 L30 40 L40 48 L58 28" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 26 H60 V40" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="62" width="44" height="4" rx="2" fill="#00e5c8"/></svg><span>Fincap <span class="acc">Bourse</span></span></h1><span class="pill" id="st">Chargement…</span>
+  <nav class="tabs" id="tabs">
+    <a href="#explorer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Explorer</span></a>
+    <a href="#suivis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Suivis</span></a>
+    <a href="#portefeuille" class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span class="lg">Portefeuille</span><span class="sm">Portef.</span></a>
+    <a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg><span>Plan</span></a>
+    <a href="#apprendre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><span>Apprendre</span></a>
+  </nav>
+  <a class="gear" href="#options" id="gear" aria-label="Réglages" title="Réglages">⚙</a>
+</div></header>
+<main class="band wrap" id="main"><p class="sub">Chargement…</p></main>
+<button class="fab" id="fab" data-a="tx" aria-label="Ajouter une opération" hidden>+</button>
+<div class="ov" id="ov" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden><span id="toastT"></span><button id="toastU" data-a="undo">Annuler</button></div>
+<div class="tip" id="tip" hidden></div>
+<input type="file" id="jsonIn" accept=".json,application/json" hidden>
+<script src="app.js"></script>
+</body>
+</html>
