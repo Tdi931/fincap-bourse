@@ -21,7 +21,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return fa
 /* ================= état ================= */
 const LS='fincap-bourse-v1';
 const ENV=['Simulation','PEA','CTO','Assurance-vie','Autre'];
-const PAL=['#3a1aa8','#00a892','#e08a00','#d92d20','#2b7de9','#8a4fd8','#5c6b77','#c2185b','#7cb342','#00838f'];
+const PAL=['#7c5cff','#22d3ee','#ff4fa3','#ff9f43','#1fd8a4','#ffd23f','#3b82f6','#c64dff','#ff6b6b','#14b8a6'];
 function blank(){return{v:1,pfs:[],active:null,tx:[],watch:[],plan:{monthly:200,targets:[]},sim:{init:1000,month:150,years:20,rate:6},goal:{amount:20000,years:8,rate:5,have:0},learn:{done:[],best:0},manual:{},theme:'auto',updated:0}}
 function norm(x){const b=blank();x=x&&typeof x==='object'?x:{};const o={...b,...x};
   o.plan={...b.plan,...(x.plan||{})};o.sim={...b.sim,...(x.sim||{})};o.goal={...b.goal,...(x.goal||{})};o.learn={...b.learn,...(x.learn||{})};
