@@ -62,7 +62,7 @@ function chart(sym,rk){const[r,i]=RANGES[rk]||[rk,'1d'];const ttl=(rk==='5A'||rk
   return cached('fb:c:'+sym+':'+r,ttl,async()=>parseChart(await api('s='+encodeURIComponent(sym)+'&r='+r+'&i='+i,0)))}
 function quote(sym){return cached('fb:q:'+sym,4*60e3,async()=>{const c=parseChart(await api('s='+encodeURIComponent(sym)+'&r=1d&i=15m',0));c.t=[];c.c=[];return c})}
 async function search(q){const j=await cached('fb:s:'+q.toLowerCase(),24*3600e3,()=>api('q='+encodeURIComponent(q),0));
-  return((j&&j.quotes)||[]).filter(x=>x.symbol&&['EQUITY','ETF','MUTUALFUND','INDEX'].includes(x.quoteType))
+  return((j&&j.quotes)||[]).filter(x=>x.symbol&&['EQUITY','ETF','MUTUALFUND','INDEX','CRYPTOCURRENCY','FUTURE'].includes(x.quoteType))
     .map(x=>({sym:x.symbol,name:x.longname||x.shortname||x.symbol,exch:x.exchDisp||x.exchange||'',type:x.quoteType}))}
 
 /* cache vivant des cours pour l'affichage */
@@ -203,7 +203,8 @@ function allocParts(B){const v=B.open.filter(l=>l.value>0);if(!v.length)return[]
   for(const l of v){const k=alloc==='ligne'?l.name||l.sym:alloc==='type'?kindLabel(l.kind):(l.pcur||l.cur);grp[k]=(grp[k]||0)+l.value}
   if(B.hasDep&&B.cash>0.5)grp['Liquidités']=B.cash;
   return Object.entries(grp).sort((a,b)=>b[1]-a[1]).map(([l,v],i)=>({l,v,col:l==='Liquidités'?'var(--c-dons)':PAL[i%PAL.length]}))}
-const kindLabel=k=>({ETF:'ETF',EQUITY:'Actions',MUTUALFUND:'Fonds',INDEX:'Indice'}[k]||'Autre');
+const kindLabel=k=>({ETF:'ETF',EQUITY:'Actions',MUTUALFUND:'Fonds',INDEX:'Indice',CRYPTOCURRENCY:'Crypto',FUTURE:'Matières premières'}[k]||'Autre');
+const NICE={'GC=F':'Or (gold)','SI=F':'Argent (silver)','BTC-EUR':'Bitcoin','BTC-USD':'Bitcoin (USD)','ETH-EUR':'Ethereum'};
 function lineRow(l){const p=l.value!=null;
   return`<a class="prow" href="#valeur/${encodeURIComponent(l.sym)}"><span class="pn"><b>${esc(l.name||l.sym)}</b><small>${esc(l.sym)} · ${nf(l.qty,l.qty%1?4:0)} × PRU ${money(l.pru/(fxOf(l.cur)||1),l.cur)}</small></span>
     <span class="pv"><b>${p?eur(l.value):'—'}</b>${p?`<small class="${cls(l.pl)}">${seur(l.pl)} · ${spc(l.plp,1)}</small>`:`<small>${l.src==='manual'?'cours manuel':'cours en attente'}</small>`}</span></a>`}
@@ -304,7 +305,7 @@ const manualPick=q=>/^[A-Za-z0-9.\-]{1,15}$/.test(q)?`<button class="linkb" data
 const IDEAS=[['CW8.PA','MSCI World','Amundi · ~1 500 grandes entreprises de pays développés'],['DCAM.PA','MSCI World (PEA)','Amundi PEA Monde · version à petit prix unitaire'],['WPEA.PA','MSCI World (PEA)','iShares · monde développé'],
   ['ESE.PA','S&P 500','BNP Paribas Easy · 500 grandes entreprises américaines'],['PE500.PA','S&P 500 (PEA)','Amundi'],['PUST.PA','Nasdaq-100 (PEA)','Amundi · grandes valeurs tech américaines'],
   ['MEUD.PA','Stoxx Europe 600','Amundi · 600 entreprises européennes'],['C40.PA','CAC 40','Amundi · 40 grandes valeurs françaises'],['PAEEM.PA','Pays émergents (PEA)','Amundi']];
-const INDICES=[['^FCHI','CAC 40'],['^STOXX50E','Euro Stoxx 50'],['^GSPC','S&P 500'],['^IXIC','Nasdaq'],['URTH','MSCI World (ETF US)']];
+const INDICES=[['^FCHI','CAC 40'],['^STOXX50E','Euro Stoxx 50'],['^GSPC','S&P 500'],['^IXIC','Nasdaq'],['URTH','MSCI World (ETF US)'],['GC=F','Or'],['BTC-EUR','Bitcoin']];
 function vExplore(){needQuotes(INDICES.map(x=>x[0]).concat(IDEAS.map(x=>x[0])));
   return`<h2>Explorer</h2><p class="sub">Cherche une action ou un ETF pour voir son graphique, ses performances et son risque.</p>
   <div style="margin:16px 0"><input id="ex-q" type="search" placeholder="Nom ou symbole (ex. Apple, MC.PA, CW8)" autocomplete="off" enterkeyhint="search"><div id="ex-r" class="sres"></div></div>
@@ -317,7 +318,7 @@ function tile(s,l){const q=Q[s];return`<a class="tile" href="#valeur/${encodeURI
 /* ---- fiche valeur ---- */
 let vRange='1A';
 function vStock(sym){if(!sym)return vExplore();needQuotes([sym]);const q=Q[sym];const pf=pfOf(S.active);
-  const w=S.watch.some(x=>x.sym===sym);const name=(q&&q.name)||(S.watch.find(x=>x.sym===sym)||{}).name||sym;
+  const w=S.watch.some(x=>x.sym===sym);const name=NICE[sym]||(q&&q.name)||(S.watch.find(x=>x.sym===sym)||{}).name||sym;
   after.push(()=>stockChart(sym));
   let pos='';if(pf){const B=book(pf.id),l=B.open.find(x=>x.sym===sym);if(l)pos=`<div class="card" style="margin-top:16px"><h3>Ma position · ${esc(pf.name)}</h3><div class="kpis" style="margin-bottom:0">
     <div class="kpi"><small>Quantité</small><strong>${nf(l.qty,l.qty%1?4:0)}</strong></div><div class="kpi"><small>PRU</small><strong>${money(l.pru/(fxOf(l.cur)||1),l.cur)}</strong></div>
